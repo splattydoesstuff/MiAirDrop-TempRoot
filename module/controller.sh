@@ -36,6 +36,7 @@ wifi() { android /system/bin/cmd wifi "$@"; }
 setting() { /system/bin/settings get global "$1"; }
 
 disable_module() {
+    [ "$TEMP_ROOT" = 1 ] && return 0
     /data/adb/ksu/bin/ksud module disable "$MODID" || touch "$MODDIR/disable"
 }
 
@@ -77,7 +78,10 @@ if ! wait_for 300 boot_completed; then
 fi
 
 # --- Firmware fallback (see preinit/fw_select.c) ---
-if [ "$(cat /sys/module/firmware_class/parameters/path)" != "$FIRMWARE_DIR" ]; then
+# TEMP_ROOT skips the preinit marker: firmware_class.path is selected after
+# boot by temp-root.sh, and a temporary-root process cannot persist a fallback
+# marker across a reboot as reliably as KernelSU preinit.
+if [ "$TEMP_ROOT" != 1 ] && [ "$(cat /sys/module/firmware_class/parameters/path)" != "$FIRMWARE_DIR" ]; then
     if [ -e "$FW_STATE/skipped" ]; then
         rm -f "$FW_STATE/skipped"
         disable_module

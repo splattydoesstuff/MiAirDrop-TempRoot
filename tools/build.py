@@ -28,7 +28,8 @@ ENGINE = ROOT / 'xos_engine'
 INJECTRC = ROOT / 'third_party/injectrc'
 OUT = ROOT / 'out'
 API = 'android35'
-SCRIPTS = ['config.sh', 'customize.sh', 'post-fs-data.sh', 'service.sh', 'controller.sh', 'action.sh']
+SCRIPTS = ['config.sh', 'customize.sh', 'post-fs-data.sh', 'service.sh', 'controller.sh',
+           'action.sh', 'temp-root.sh']
 KMODS = ['wonder.ko', 'qca_cld3_peach_v2.ko']
 XOS_SOURCES = ['session.cpp', 'backend_android.cpp', 'wonder_netlink.cpp', 'wonder_codec.cpp',
                'binder_service.cpp']

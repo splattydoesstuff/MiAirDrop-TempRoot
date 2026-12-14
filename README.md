@@ -56,6 +56,26 @@ The module does not load on a different kernel version. If the WLAN driver fails
 driver is reloaded and the module disables itself. If a boot with the candidate firmware fails, the
 next boot uses the stock firmware.
 
+### Temporary-root activation
+
+KernelSU remains the normal install method because it can select the candidate firmware before
+early-boot firmware requests. A separate live-shell path is available for temporary-root sessions:
+unpack an already-built module ZIP (or extract `module/` plus `firmware/` and `kmod/`) and run:
+
+```sh
+su
+sh /path/to/module/temp-root.sh
+```
+
+The script requires an exact `6.12.69` Android kernel, writable `firmware_class.path`, and writable
+root access to stop/reload Wi-Fi. It is not a persistent module: reboot normally and stock firmware
+and drivers should return.
+
+Temporary-root activation still cannot provide KernelSU's preinit crash safeguard. If the candidate
+provider or consumer causes a kernel panic, no userspace script can intercept it or guarantee an
+automatic stock rollback. Capture `last_kmsg`, `pstore`, or a serial/crash-dump before changing the
+driver and test candidate modules one at a time.
+
 ## Building
 
 ```sh
